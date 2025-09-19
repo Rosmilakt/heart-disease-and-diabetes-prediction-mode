@@ -2,7 +2,6 @@ import streamlit as st
 import pickle
 import numpy as np
 
-# ----------------- LOAD MODELS -----------------
 heart_model = pickle.load(open("voting_model1.pkl", "rb"))
 diabetes_model = pickle.load(open("voting_model.pkl", "rb"))
 
@@ -38,8 +37,6 @@ def app_colors(theme="default"):
         }
     }
     return themes.get(theme, themes["default"])
-
-# ----------------- CUSTOM CSS -----------------
 # ----------------- CUSTOM CSS -----------------
 theme_choice = st.sidebar.selectbox("🎨 Choose Theme", ["default", "sunset", "forest"])
 colors = app_colors(theme_choice)
@@ -81,16 +78,9 @@ st.markdown(f"""
     </style>
 """, unsafe_allow_html=True)
 
-
-
-# ----------------- HEADER -----------------
 st.title("🩺 Health Prediction App")
 st.markdown("### Select a prediction type below 👇")
-
-# ----------------- TABS -----------------
 tab1, tab2 = st.tabs(["❤️ Heart Disease", "🩸 Diabetes"])
-
-# ----------------- HEART DISEASE TAB -----------------
 with tab1:
     st.subheader("Heart Disease Prediction")
     col1, col2 = st.columns(2)
@@ -135,7 +125,6 @@ with tab1:
             st.success("✅ No Heart Disease Risk Detected")
         st.markdown("</div>", unsafe_allow_html=True)
 
-# ----------------- DIABETES TAB -----------------
 with tab2:
     st.subheader("Diabetes Prediction")
     col1, col2 = st.columns(2)
@@ -169,3 +158,4 @@ with tab2:
         else:
             st.success("✅ No Diabetes Risk Detected")
         st.markdown("</div>", unsafe_allow_html=True)
+
